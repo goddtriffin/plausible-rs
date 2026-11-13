@@ -3,9 +3,9 @@ members = ["plausible_rs"]
 resolver = "3"
 
 [workspace.package]
-version = "0.1.5"
+version = "0.2.0"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.100"
 authors = ["Todd Everett Griffin <tgriffin115@gmail.com>"]
 readme = "README.md"
 repository = "https://github.com/goddtriffin/plausible-rs"
@@ -14,16 +14,14 @@ description = "A Rust library for the Plausible Analytics API."
 license = "MIT"
 keywords = ["plausible", "analytics", "api", "http", "client"]
 categories = ["web-programming", "api-bindings"]
-include = ["**/*.rs", "Cargo.toml", ".clippy.toml", "LICENSE", "README.md"]
+include = ["**/*.rs", "Cargo.toml", "LICENSE", "README.md"]
 
 [workspace.lints.rust]
-unsafe_code = { level = "forbid", priority = 1 }
+unsafe_code = { level = "forbid", priority = 0 }
 unfulfilled_lint_expectations = { level = "forbid", priority = 1 }
+unused = { level = "deny", priority = -1 }
 
 [workspace.lints.clippy]
-allow_attributes = { level = "forbid", priority = 1 }
-multiple_crate_versions = { level = "allow", priority = 1 }
-nursery = { level = "allow", priority = 0 }
 all = { level = "deny", priority = -1 }
 correctness = { level = "deny", priority = -1 }
 suspicious = { level = "deny", priority = -1 }
@@ -32,18 +30,28 @@ complexity = { level = "deny", priority = -1 }
 perf = { level = "deny", priority = -1 }
 pedantic = { level = "deny", priority = -1 }
 cargo = { level = "deny", priority = -1 }
+nursery = { level = "allow", priority = 0 }
+allow_attributes = { level = "forbid", priority = 1 }
+multiple_crate_versions = { level = "allow", priority = 1 }
+
+[workspace.lints.cargo]
+correctness = { level = "deny", priority = -1 }
+suspicious = { level = "deny", priority = -1 }
+style = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+manual_readme = { level = "allow", priority = 1 }
 
 [workspace.dependencies]
 # tokio
-tokio = { version = "1.43.0", features = ["full"] }
+tokio = { version = "1.54.1", features = ["full"] }
 
 # http request
-reqwest = { version = "0.12.12", default-features = false, features = [
+reqwest = { version = "0.13.5", default-features = false, features = [
   "json",
-  "rustls-tls",
+  "rustls",
 ] }
-bytes = "1.10.0"
+bytes = "1.12.1"
 
 # serde
-serde = { version = "1.0.218", features = ["derive"] }
-serde_json = "1.0.139"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"

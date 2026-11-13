@@ -27,13 +27,13 @@ lint: ## lints the codebase
 test: ## runs tests
 	cargo fmt --check
 	cargo check
-	cargo clippy --tests
+	cargo clippy --workspace --all-targets --all-features -- -D warnings
 	cargo test
 
 .PHONY: fix
 fix: ## fixes the codebase
 	cargo fix --allow-dirty --allow-staged
-	cargo clippy --fix --allow-dirty --allow-staged
+	cargo clippy --workspace --all-targets --all-features --fix --allow-dirty --allow-staged
 
 .PHONY: publish_dry_run
 publish_dry_run: ## dry run of publishing libraries to crates.io

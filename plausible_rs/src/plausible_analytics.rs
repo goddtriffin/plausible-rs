@@ -12,8 +12,8 @@ pub struct Plausible {
 impl Plausible {
     /// Create a new Plausible Analytics client with a brand new `reqwest::Client`.
     ///
-    /// The `client` is initialized with TLS certs from
-    /// [webpki roots](https://github.com/rustls/webpki-roots) by default.
+    /// The `client` uses `rustls`, verifying TLS certificates with the platform's verifier
+    /// ([rustls-platform-verifier](https://github.com/rustls/rustls-platform-verifier)) by default.
     #[must_use]
     pub fn new() -> Self {
         Self {
