@@ -1,6 +1,11 @@
 $(VERBOSE).SILENT:
 .DEFAULT_GOAL := help
 
+ifndef ADMIT
+ADMIT := $(shell command -v admit >/dev/null 2>&1 && echo admit)
+endif
+export ADMIT
+
 .PHONY: help
 help: # Prints out help
 	@IFS=$$'\n' ; \
@@ -26,16 +31,16 @@ lint: ## lints the codebase
 .PHONY: test
 test: ## runs tests
 	cargo fmt --check
-	cargo check
-	cargo clippy --workspace --all-targets --all-features -- -D warnings
-	cargo test
+	$(ADMIT) cargo check
+	$(ADMIT) cargo clippy --workspace --all-targets --all-features -- -D warnings
+	$(ADMIT) cargo test
 
 .PHONY: fix
 fix: ## fixes the codebase
-	cargo fix --allow-dirty --allow-staged
-	cargo clippy --workspace --all-targets --all-features --fix --allow-dirty --allow-staged
+	$(ADMIT) cargo fix --allow-dirty --allow-staged
+	$(ADMIT) cargo clippy --workspace --all-targets --all-features --fix --allow-dirty --allow-staged
 
 .PHONY: publish_dry_run
 publish_dry_run: ## dry run of publishing libraries to crates.io
-	cargo publish --package plausible-rs --dry-run
+	$(ADMIT) cargo publish --package plausible-rs --dry-run
 	cargo package --package plausible-rs --list
